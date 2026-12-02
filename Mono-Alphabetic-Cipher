@@ -1,0 +1,48 @@
+
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+    char str[100], key[27];
+    int i;
+
+    printf("Enter a string: ");
+    scanf("%s", str);
+
+    printf("Enter 26-letter key: ");
+    scanf("%26s", key);
+
+    // Encryption
+    for(i = 0; str[i] != '\0'; i++)
+    {
+        if(str[i] >= 'A' && str[i] <= 'Z')
+            str[i] = key[str[i] - 'A'];
+    }
+
+    printf("Encrypted text: %s\n", str);
+
+    // Decryption
+    for(i = 0; str[i] != '\0'; i++)
+    {
+        for(int j = 0; j < 26; j++)
+        {
+            if(str[i] == key[j])
+            {
+                str[i] = 'A' + j;
+                break;
+            }
+        }
+    }
+
+    printf("Decrypted text: %s", str);
+
+    return 0;
+}
+
+
+
+Enter a string: HELLO
+Enter 26-letter key: QWERTYUIOPASDFGHJKLZXCVBNM
+Encrypted text: ITSSG
+Decrypted text: HELLO
