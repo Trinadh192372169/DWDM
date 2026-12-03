@@ -1,0 +1,154 @@
+PART B – PROLOG PROGRAMS (5)
+16. Family Tree Relationships
+Program:
+male(tom).
+male(bob).
+male(jim).
+
+female(pam).
+female(liz).
+female(ann).
+female(pat).
+
+parent(tom, bob).
+parent(pam, bob).
+parent(tom, liz).
+parent(pam, liz).
+parent(bob, ann).
+parent(pat, ann).
+parent(bob, jim).
+parent(pat, jim).
+
+mother(X,Y) :-
+    female(X), parent(X,Y).
+
+father(X,Y) :-
+    male(X), parent(X,Y).
+
+grandfather(X,Y) :-
+    father(X,Z), parent(Z,Y).
+
+grandmother(X,Y) :-
+    mother(X,Z), parent(Z,Y).
+
+sister(X,Y) :-
+    female(X), parent(P,X),
+    parent(P,Y), X \= Y.
+
+brother(X,Y) :-
+    male(X), parent(P,X),
+    parent(P,Y), X \= Y.
+
+
+Sample Input (Queries):
+?- mother(pam, bob).
+?- father(tom, bob).
+?- sister(liz, bob).
+?- brother(jim, ann).
+
+
+Sample Output:
+true.
+true.
+true.
+true.
+
+
+17. Towers of Hanoi
+Program:
+hanoi(1, A, _, C) :-
+    write('Move disk from '),
+    write(A),
+    write(' to '),
+    write(C), nl.
+
+hanoi(N, A, B, C) :-
+    N > 1,
+    M is N - 1,
+    hanoi(M, A, C, B),
+    hanoi(1, A, B, C),
+    hanoi(M, B, A, C).
+
+
+Sample Input:
+?- hanoi(3, a, b, c).
+
+
+Sample Output:
+Move disk from a to c
+Move disk from a to b
+Move disk from c to b
+Move disk from a to c
+Move disk from b to a
+Move disk from b to c
+Move disk from a to c
+true.
+
+
+18. Student Database
+Program:
+student(arun, cse, 21).
+student(bala, it, 22).
+student(chitra, cse, 20).
+student(divya, ece, 21).
+
+department(X,D) :-
+    student(X,D,_).
+
+above_age(X,A) :-
+    student(X,_,Age),
+    Age > A.
+
+
+Sample Input:
+?- department(X, cse).
+?- above_age(X, 20).
+
+
+Sample Output:
+X = arun ;
+X = chitra.
+
+X = arun ;
+X = bala ;
+X = divya.
+
+
+19. Forward Chaining
+Program:
+studies(ravi).
+
+knowledge(X) :-
+    studies(X).
+
+passes(X) :-
+    knowledge(X).
+
+
+Sample Input:
+?- passes(ravi).
+
+
+Sample Output:
+true.
+
+
+20. Backward Chaining
+Program:
+bird(parrot).
+healthy(parrot).
+
+fly(X) :-
+    bird(X).
+
+
+Sample Input:
+?- fly(parrot).
+?- healthy(parrot).
+?- fly(penguin).
+
+
+Sample Output:
+true.
+true.
+false.
